@@ -5,20 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="main.css">
     <link rel="stylesheet" href="index.css"> 
+    <link rel="stylesheet" href="portal-theme.css">
     <link rel="icon" type="image/png" href="CENT.SIS Green Learning Emblem.png">
     <title>Cent.SIS</title>
 
 </head>
-<body>
+<body class="auth-page">
+    <header class="site-header">
+        <a class="brand-lockup" href="landingpage.html" aria-label="Cent.SIS home">
+            <img src="CENT.SIS Green Learning Emblem.png" alt="">
+            <span>
+                <strong>Cent.SIS</strong>
+                <small>Student Information System</small>
+            </span>
+        </a>
+        <span class="page-context">Portal Access</span>
+    </header>
     <main class="page-container landing-page">
-        <p class="brand-name">Cent.SIS</p>
+        <p class="brand-name">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z"/><path d="M7 10v5c2.8 2.2 7.2 2.2 10 0v-5M20.5 8v6"/></svg>
+            Cent.SIS
+        </p>
         <h1>Choose your portal</h1>
         <p>Sign in to continue to your portal.</p>
         <div class="portal-options">
-            <button id="faculty" type="button">Faculty Login</button>
-            <button id="student" type="button">Student Login</button>
+            <button id="faculty" type="button">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20v-1.5a4.5 4.5 0 0 1 4.5-4.5h2a4.5 4.5 0 0 1 4.5 4.5V20"/><circle cx="9.5" cy="7.5" r="4"/><path d="M16 4.2a4 4 0 0 1 0 7.6M18 14a4.5 4.5 0 0 1 2 3.8V20"/></svg>
+                Faculty Login
+            </button>
+            <button id="student" type="button">
+                <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11v5c3.2 2.5 7.8 2.5 11 0v-5M21.5 9v6"/></svg>
+                Student Login
+            </button>
         </div>
-        <p><a href="enrollment.html">Apply for student enrollment</a></p>
+        <p><a href="enrollment.html"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M14 3.5v5h5M9 13h6M9 17h6"/></svg>Apply for student enrollment</a></p>
     </main>
     <script src="main.js"></script>
 </body>

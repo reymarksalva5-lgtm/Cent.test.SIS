@@ -5,12 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="main.css">
     <link rel="stylesheet" href="student.css">
+    <link rel="stylesheet" href="portal-theme.css">
     <link rel="icon" type="image/png" href="CENT.SIS Green Learning Emblem.png">
     <title>Cent.SIS - Student Portal</title>
 </head>
-<body>
+<body class="auth-page">
+    <header class="site-header">
+        <a class="brand-lockup" href="landingpage.html" aria-label="Cent.SIS home">
+            <img src="CENT.SIS Green Learning Emblem.png" alt="">
+            <span>
+                <strong>Cent.SIS</strong>
+                <small>Student Information System</small>
+            </span>
+        </a>
+        <span class="page-context">Student Sign In</span>
+    </header>
     <main class="page-container" id="student-login">
-        <h1>Student Login</h1>
+        <h1 class="page-title"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11v5c3.2 2.5 7.8 2.5 11 0v-5M21.5 9v6"/></svg>Student Login</h1>
         <p>Only approved students can log in. Use the username and password from your enrollment request.</p>
         <form id="student-login-form">
             <label>Username
@@ -24,15 +35,15 @@
         </form>
         <p><a href="enrollment.html">Apply for enrollment</a> | <a href="index.html">Back to home</a></p>
     </main>
-    <div id="student-portal" class="student-layout" hidden>
+    <div id="student-portal" class="student-layout dashboard-page" hidden>
         <aside class="student-sidebar">
-            <h1>Student Portal</h1>
+            <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11v5c3.2 2.5 7.8 2.5 11 0v-5M21.5 9v6"/></svg>Student Portal</h1>
             <nav aria-label="Student dashboard">
-                <a href="#student-overview" data-section="student-overview" class="active">Overview</a>
-                <a href="#student-schedule" data-section="student-schedule">Schedule</a>
-                <a href="#student-attendance" data-section="student-attendance">Attendance</a>
+                <a href="#student-overview" data-section="student-overview" class="active"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Overview</a>
+                <a href="#student-schedule" data-section="student-schedule"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h3m2 0h3"/></svg>Schedule</a>
+                <a href="#student-attendance" data-section="student-attendance"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>Attendance</a>
             </nav>
-            <button id="student-logout" type="button">Log out</button>
+            <button id="student-logout" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 16l4-4-4-4m4 4H9"/></svg>Log out</button>
         </aside>
         <main class="student-main">
             <section id="student-overview" class="student-panel">
