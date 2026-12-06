@@ -3,6 +3,10 @@ const accounts = {
         password: "admin",
         destination: "administration.html"
     },
+    principal: {
+        password: "principal",
+        destination: "principal.html"
+    }
 };
 
 const form = document.getElementById("login-form");
