@@ -54,6 +54,14 @@ aside nav{
     text-align: center;
 }
 
+.admin-dashboard-logo{
+    display: block;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
 aside ul{
     list-style: none;
 }
