@@ -1,104 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="main.css">
-    <link rel="stylesheet" href="student.css">
-    <link rel="stylesheet" href="portal-theme.css">
-    <link rel="icon" type="image/png" href="CENT.SIS Green Learning Emblem.png">
-    <title>Cent.SIS - Student Portal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c572e">
+  <title>Cent.SIS | Student Portal</title>
+  <link rel="stylesheet" href="facultylogin.css">
+  <link rel="stylesheet" href="student.css">
+  <link rel="icon" type="image/png" href="CENT.SIS Green Learning Emblem.png">
 </head>
-<body class="auth-page">
-    <header class="site-header">
-        <a class="brand-lockup" href="landingpage.html" aria-label="Cent.SIS home">
-            <img src="CENT.SIS Green Learning Emblem.png" alt="">
-            <span>
-                <strong>Cent.SIS</strong>
-                <small>Student Information System</small>
-            </span>
-        </a>
-        <span class="page-context">Student Sign In</span>
-    </header>
-    <main class="page-container" id="student-login">
-        <h1 class="page-title"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11v5c3.2 2.5 7.8 2.5 11 0v-5M21.5 9v6"/></svg>Student Login</h1>
-        <p>Only approved students can log in. Use the username and password from your enrollment request.</p>
-        <form id="student-login-form">
-            <label>Username
-                <input id="student-username" name="username" autocomplete="username" required>
-            </label>
-            <label>Password
-                <input id="student-password" name="password" type="password" autocomplete="current-password" required>
-            </label>
-            <button type="submit">Log in</button>
-            <p id="student-login-status" role="status" aria-live="polite"></p>
+<body>
+  <main class="page" id="loginPage">
+    <section class="hero" aria-label="Bansud Central School">
+      <div class="branding">
+        <div class="seal" aria-label="Bansud Central School seal">
+          <span>BCS</span>
+          <small></small>
+        </div>
+      </div>
+      <div class="motto">
+        <span class="cap" aria-hidden="true">🎓</span>
+        <p>Student Information System</p>
+      </div>
+    </section>
+
+    <section class="login-area" id="loginArea" aria-label="Student account">
+      <div class="login-card" id="loginCard">
+        <div id="loginContent">
+          <div class="book-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 76">
+              <path d="M50 20C38 8 20 9 5 13v48c18-5 34-3 45 8 11-11 27-13 45-8V13C80 9 62 8 50 20Z"
+                    fill="#176334" stroke="#0c4c2b" stroke-width="3"/>
+              <path d="M50 20v49C39 58 24 56 10 59V18c15-4 29-1 40 7Z" fill="#ffcc21"/>
+              <path d="M20 27c8 0 15 2 21 6M20 38c8 0 15 2 21 6M59 33c7-5 14-7 22-7M59 44c7-5 14-7 22-7"
+                    fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              <path d="M50 4c-9 10-7 18 0 22 7-5 9-13 0-22Z" fill="#ffcc21"/>
+            </svg>
+          </div>
+
+          <h2>Student Portal</h2>
+          <p class="subtitle">Access your account to continue</p>
+          <div class="divider ornament"><span>◆</span></div>
+
+          <form id="studentLoginForm" autocomplete="on">
+            <label class="sr-only" for="studentId">Student ID</label>
+            <div class="input-wrap">
+              <span class="field-icon" aria-hidden="true">👤</span>
+              <input id="studentId" name="username" type="text" placeholder="Student ID"
+                     autocomplete="username" required>
+            </div>
+
+            <label class="sr-only" for="studentPassword">Password</label>
+            <div class="input-wrap">
+              <span class="field-icon" aria-hidden="true">🔒</span>
+              <input id="studentPassword" name="password" type="password" placeholder="Password"
+                     autocomplete="current-password" required>
+              <button class="visibility" id="passwordToggle" type="button" aria-label="Show password">Show</button>
+            </div>
+
+            <button class="login-button" type="submit">Log In</button>
+            <p class="message" id="loginMessage" aria-live="polite"></p>
+          </form>
+
+          <p class="registration-prompt">
+            Don't have an account?
+            <button class="registration-switch" id="showRegistration" type="button">Register</button>
+          </p>
+        </div>
+
+        <div class="registration-content" id="registrationContent" hidden>
+          <h2>Student Registration</h2>
+          <p class="subtitle">Submit your information for enrollment review</p>
+          <div class="registration-notice">
+            Your application will be submitted for administrative review.
+            Its status will remain <strong>Pending Review</strong> until approved by the school.
+            Login credentials will be created after your registration has been verified.
+          </div>
+          <form id="registrationForm">
+            <div class="registration-grid">
+              <div class="registration-field">
+                <label for="registrationName">Full Name</label>
+                <input id="registrationName" name="fullName" autocomplete="name" placeholder="Enter the student's complete name" required>
+              </div>
+              <div class="registration-field">
+                <label for="registrationGrade">Grade Level</label>
+                <select id="registrationGrade" name="gradeLevel" required>
+                  <option value="">Select a grade level</option>
+                  <option>Grade 1</option>
+                  <option>Grade 2</option>
+                  <option>Grade 3</option>
+                  <option>Grade 4</option>
+                  <option>Grade 5</option>
+                  <option>Grade 6</option>
+                </select>
+              </div>
+              <div class="registration-field">
+                <label for="registrationEmail">Email Address</label>
+                <input id="registrationEmail" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="registration-field">
+                <label for="registrationGuardian">Parent/Guardian Name</label>
+                <input id="registrationGuardian" name="guardianName" placeholder="Enter the parent or guardian's name" required>
+              </div>
+              <div class="registration-field">
+                <label for="registrationContact">Parent/Guardian Contact Number</label>
+                <input id="registrationContact" name="guardianContact" type="tel" autocomplete="tel" placeholder="Enter a valid contact number" required>
+              </div>
+            </div>
+            <button class="login-button" type="submit">Register</button>
+            <p class="registration-message" id="registrationMessage" aria-live="polite"></p>
         </form>
-        <p><a href="enrollment.html">Apply for enrollment</a> | <a href="index.html">Back to home</a></p>
+        <p class="registration-prompt">
+            Already have an account?
+            <button class="registration-switch" id="backToLogin" type="button">Log in</button>
+        </p>
+        </div>
+      </div>
+      <footer>© 2026 Bansud Central School. All Rights Reserved.</footer>
+    </section>
+  </main>
+
+  <div class="student-app" id="studentApp" hidden>
+    <aside class="student-sidebar">
+      <div class="student-brand">
+        <div class="student-brand-mark" aria-hidden="true">BCS</div>
+        <div><strong>Bansud Central School</strong><small>Student Portal</small></div>
+      </div>
+      <p class="student-nav-label">Student Menu</p>
+      <nav class="student-nav" aria-label="Student navigation">
+        <button type="button" data-page="overview" aria-current="page"><span class="student-nav-icon">⌂</span>Overview</button>
+        <button type="button" data-page="schedule"><span class="student-nav-icon">▦</span>Class Schedule</button>
+        <button type="button" data-page="enrollment"><span class="student-nav-icon">♙</span>Enrollment</button>
+        <button type="button" data-page="grades"><span class="student-nav-icon">▤</span>Grades</button>
+        <button type="button" data-page="attendance"><span class="student-nav-icon">◷</span>Attendance</button>
+        <button type="button" data-page="absence"><span class="student-nav-icon">✉</span>Absence Letters</button>
+        <button type="button" data-page="profile"><span class="student-nav-icon">♟</span>My Profile</button>
+      </nav>
+      <button class="student-logout" id="studentLogout" type="button">⇥ &nbsp; Log Out</button>
+    </aside>
+
+    <main class="student-main">
+      <header class="student-topbar">
+        <div class="student-topbar-left">
+          <button class="student-menu-toggle" id="studentMenuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <h1 id="studentPageTitle">Overview</h1>
+        </div>
+        <div class="student-topbar-user">
+          <span class="student-avatar" id="studentAvatar">S</span>
+          <span id="studentHeaderName">Student</span>
+        </div>
+      </header>
+
+      <div class="student-content">
+        <section class="student-view" data-view="overview">
+          <div class="student-welcome">
+            <h2>Welcome, <span id="studentFirstName">Student</span>!</h2>
+            <p>Your student information.</p>
+          </div>
+          <div class="student-stats">
+            <article class="student-stat"><span>Grade &amp; Section</span><strong id="studentGradeSection">Not assigned</strong></article>
+            <article class="student-stat"><span>Enrollment</span><strong id="studentEnrollmentStatus">Enrolled</strong></article>
+            <article class="student-stat"><span>Attendance Rate</span><strong id="studentAttendanceRate">Not available</strong></article>
+            <article class="student-stat"><span>General Average</span><strong id="studentGeneralAverage">Not available</strong></article>
+          </div>
+          <div class="student-panels">
+            <section class="student-panel">
+              <h3>Today's Classes</h3>
+              <div class="student-table-wrap">
+                <table>
+                  <thead><tr><th>Time</th><th>Subject</th><th>Teacher</th><th>Room</th></tr></thead>
+                  <tbody id="studentTodayScheduleRows">
+                    <tr><td colspan="4">No schedule has been posted.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+            <section class="student-panel">
+              <h3>Announcements</h3>
+              <div class="student-notice"><strong>Enrollment reminder</strong><br>Prepare your report card and birth certificate for next school year.</div>
+              <div class="student-notice"><strong>Absence letters</strong><br>Submit a letter through the Absence Letters page for adviser review.</div>
+            </section>
+          </div>
+        </section>
+
+        <section class="student-view" data-view="schedule" hidden>
+          <h2>Class Schedule</h2>
+          <p class="student-intro" id="studentScheduleIntro">No schedule has been posted.</p>
+          <div class="student-table-wrap">
+            <table>
+              <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Teacher</th><th>Room</th></tr></thead>
+              <tbody id="studentScheduleRows">
+                <tr><td colspan="5">No schedule has been posted.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="student-view" data-view="enrollment" hidden>
+          <h2>Enrollment</h2>
+          <p class="student-intro">Your current enrollment information.</p>
+          <section class="student-panel">
+            <div class="student-stats">
+              <article class="student-stat"><span>Grade &amp; Section</span><strong id="enrollmentGradeSection">Not assigned</strong></article>
+              <article class="student-stat"><span>Status</span><strong id="enrollmentStatus">Enrolled</strong></article>
+            </div>
+            <h3>For next school year's enrollment, contact the registrar's office.</h3>
+          </section>
+        </section>
+
+        <section class="student-view" data-view="grades" hidden>
+          <h2>Grades</h2>
+          <p class="student-intro">Official grades will appear when they are posted.</p>
+          <div class="student-table-wrap">
+            <table>
+              <thead><tr><th>Subject</th><th>Quarter 1</th><th>Quarter 2</th><th>Final Grade</th></tr></thead>
+              <tbody>
+                <tr><td colspan="4">No grades have been posted.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="student-view" data-view="attendance" hidden>
+          <h2>Attendance</h2>
+          <p class="student-intro">Review your attendance record and contact your adviser if you notice an error.</p>
+          <div class="student-stats">
+            <article class="student-stat"><span>Present</span><strong id="attendancePresent">Not available</strong></article>
+            <article class="student-stat"><span>Absent</span><strong id="attendanceAbsent">Not available</strong></article>
+            <article class="student-stat"><span>Attendance Rate</span><strong id="attendanceRate">Not available</strong></article>
+          </div>
+          <div class="student-table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Status</th><th>Remarks</th></tr></thead>
+              <tbody>
+                <tr><td colspan="3">No attendance records have been posted.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="student-view" data-view="absence" hidden>
+          <h2>Absence Letters</h2>
+          <p class="student-intro">Send an absence notice to your adviser for review.</p>
+          <section class="student-panel">
+            <form class="student-form" id="absenceForm">
+              <label for="absenceDate">Date of absence</label>
+              <input id="absenceDate" type="date" required>
+              <label for="absenceReason">Reason for absence</label>
+              <textarea id="absenceReason" maxlength="500" required></textarea>
+              <button type="submit">Submit Absence Letter</button>
+              <p class="student-form-message" id="absenceMessage" aria-live="polite"></p>
+            </form>
+          </section>
+          <section class="student-panel">
+            <h3>Submitted Letters</h3>
+            <div class="student-table-wrap">
+              <table>
+                <thead><tr><th>Date of Absence</th><th>Reason</th><th>Status</th></tr></thead>
+                <tbody id="absenceRows"><tr><td colspan="3">No absence letters submitted.</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="student-view" data-view="profile" hidden>
+          <h2>My Profile</h2>
+          <p class="student-intro">Your student and guardian information.</p>
+          <section class="student-panel">
+            <form class="student-form" id="profileForm">
+              <label for="profileStudentId">Student ID</label>
+              <input id="profileStudentId" readonly>
+              <label for="profileGradeLevel">Grade level</label>
+              <input id="profileGradeLevel" readonly>
+              <label for="profileName">Full name</label>
+              <input id="profileName" required>
+              <label for="profileEmail">Email address</label>
+              <input id="profileEmail" type="email">
+              <label for="guardianName">Parent or guardian</label>
+              <input id="guardianName">
+              <label for="guardianContact">Guardian contact number</label>
+              <input id="guardianContact" type="tel">
+              <button type="submit">Save Profile</button>
+              <p class="student-form-message" id="profileMessage" aria-live="polite"></p>
+            </form>
+          </section>
+        </section>
+      </div>
     </main>
-    <div id="student-portal" class="student-layout dashboard-page" hidden>
-        <aside class="student-sidebar">
-            <h1><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m2.5 8.5 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11v5c3.2 2.5 7.8 2.5 11 0v-5M21.5 9v6"/></svg>Student Portal</h1>
-            <nav aria-label="Student dashboard">
-                <a href="#student-overview" data-section="student-overview" class="active"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Overview</a>
-                <a href="#student-schedule" data-section="student-schedule"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h3m2 0h3"/></svg>Schedule</a>
-                <a href="#student-attendance" data-section="student-attendance"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.3 2.3 4.8-5"/></svg>Attendance</a>
-            </nav>
-            <button id="student-logout" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 16l4-4-4-4m4 4H9"/></svg>Log out</button>
-        </aside>
-        <main class="student-main">
-            <section id="student-overview" class="student-panel">
-                <h2>Overview</h2>
-                <p>Welcome, <strong id="account-name"></strong>.</p>
-                <dl>
-                    <dt>Student ID</dt>
-                    <dd id="account-id"></dd>
-                    <dt>Grade Level</dt>
-                    <dd id="account-grade-level"></dd>
-                    <dt>Section</dt>
-                    <dd id="account-section"></dd>
-                    <dt>Email</dt>
-                    <dd id="account-email"></dd>
-                </dl>
-            </section>
-            <section id="student-schedule" class="student-panel" hidden>
-                <h2>My Schedule</h2>
-                <p>Class schedules posted by administration.</p>
-                <div class="student-table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Class</th>
-                                <th>Day</th>
-                                <th>Time</th>
-                                <th>Room</th>
-                                <th>Teacher</th>
-                            </tr>
-                        </thead>
-                        <tbody id="student-schedule-rows"></tbody>
-                    </table>
-                </div>
-            </section>
-            <section id="student-attendance" class="student-panel" hidden>
-                <h2>Attendance</h2>
-                <p>View the classes scheduled for you by administration.</p>
-                <div class="student-table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Class</th>
-                                <th>Day</th>
-                                <th>Time</th>
-                                <th>Room</th>
-                                <th>Instructor</th>
-                            </tr>
-                        </thead>
-                        <tbody id="student-attendance-rows"></tbody>
-                    </table>
-                </div>
-                <p class="attendance-note">Attendance records are not available yet; this page shows your posted class schedule.</p>
-            </section>
-        </main>
-    </div>
-    <script src="student.js"></script>
+  </div>
+
+  <script>
+    const registrationStorageKey = "bcsStudentRegistrations";
+    const passwordHashIterations = 210000;
+    const passwordHashAlgorithm = "PBKDF2-SHA-256";
+
+    const loginPage = document.getElementById("loginPage");
+    const studentApp = document.getElementById("studentApp");
+    const loginForm = document.getElementById("studentLoginForm");
+    const loginMessage = document.getElementById("loginMessage");
+    const registrationForm = document.getElementById("registrationForm");
+    const registrationMessage = document.getElementById("registrationMessage");
+    const loginCard = document.getElementById("loginCard");
+    const loginContent = document.getElementById("loginContent");
+    const registrationContent = document.getElementById("registrationContent");
+    const studentNav = document.querySelectorAll(".student-nav button");
+    const studentViews = document.querySelectorAll(".student-view");
+
+    function showRegistrationMessage(message, isError) {
+      registrationMessage.textContent = message;
+      registrationMessage.classList.toggle("success", !isError && Boolean(message));
+    }
+
+    function readRegistrations() {
+      if (window.location.protocol === "file:") {
+        throw new Error("Student registrations must be shared through a local web server.");
+      }
+
+      const saved = localStorage.getItem(registrationStorageKey);
+      if (!saved) return [];
+
+      const registrations = JSON.parse(saved);
+      if (!Array.isArray(registrations)) {
+        throw new Error("Saved registrations are not in the expected format.");
+      }
+      return registrations;
+    }
+
+    function bytesToHex(bytes) {
+      return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function hashStudentPassword(password, saltHex, iterations) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("Secure password verification is unavailable in this browser.");
+      }
+      if (!/^[0-9a-f]{32}$/i.test(saltHex)) {
+        throw new Error("The saved student password data is invalid.");
+      }
+
+      const saltBytes = new Uint8Array(saltHex.match(/.{2}/g).map((part) => parseInt(part, 16)));
+      const key = await window.crypto.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+      );
+      const hash = await window.crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt: saltBytes, iterations: iterations, hash: "SHA-256" },
+        key,
+        256
+      );
+      return bytesToHex(new Uint8Array(hash));
+    }
+
+    document.getElementById("showRegistration").addEventListener("click", () => {
+      loginContent.hidden = true;
+      registrationContent.hidden = false;
+      loginCard.classList.add("registration-mode");
+      document.getElementById("registrationName").focus();
+    });
+
+    document.getElementById("backToLogin").addEventListener("click", () => {
+      registrationContent.hidden = true;
+      loginContent.hidden = false;
+      loginCard.classList.remove("registration-mode");
+      showRegistrationMessage("", false);
+      document.getElementById("studentId").focus();
+    });
+
+    registrationForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      try {
+        const registrations = readRegistrations();
+        const email = document.getElementById("registrationEmail").value.trim().toLowerCase();
+        if (registrations.some((registration) => registration.email === email)) {
+          showRegistrationMessage("A registration with this email already exists. Contact the school for help.", true);
+          return;
+        }
+
+        const applicationId = "BCS-" + Date.now().toString(36).toUpperCase() +
+          "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+        registrations.push({
+          applicationId: applicationId,
+          fullName: document.getElementById("registrationName").value.trim(),
+          gradeLevel: document.getElementById("registrationGrade").value,
+          email: email,
+          guardianName: document.getElementById("registrationGuardian").value.trim(),
+          guardianContact: document.getElementById("registrationContact").value.trim(),
+          submittedAt: new Date().toISOString(),
+          status: "Pending Review"
+        });
+
+        localStorage.setItem(registrationStorageKey, JSON.stringify(registrations));
+        registrationForm.reset();
+        showRegistrationMessage(
+          "Registration submitted. Application ID: " + applicationId +
+          ". The school will review it before creating your account.",
+          false
+        );
+      } catch (error) {
+        console.error("Could not save student registration:", error);
+        showRegistrationMessage(
+          "Could not save the registration. Open this page and the admin dashboard from the same local web server.",
+          true
+        );
+      }
+    });
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const studentId = document.getElementById("studentId").value.trim().toUpperCase();
+      const password = document.getElementById("studentPassword").value;
+      loginMessage.textContent = "Checking account...";
+
+      try {
+        const student = readRegistrations().find(
+          (registration) =>
+            registration.status === "Accepted" &&
+            registration.studentId === studentId
+        );
+        if (!student) {
+          loginMessage.textContent = "Student ID or password is incorrect. Pending applications cannot log in.";
+          return;
+        }
+        if (
+          student.passwordHashAlgorithm !== passwordHashAlgorithm ||
+          student.passwordHashIterations !== passwordHashIterations ||
+          !student.passwordHash ||
+          !student.passwordSalt
+        ) {
+          throw new Error("The student account is missing valid login credentials.");
+        }
+
+        const passwordHash = await hashStudentPassword(
+          password,
+          student.passwordSalt,
+          student.passwordHashIterations
+        );
+        if (passwordHash !== student.passwordHash) {
+          loginMessage.textContent = "Student ID or password is incorrect. Pending applications cannot log in.";
+          return;
+        }
+
+        const fullName = student.fullName || "Student";
+        const firstName = fullName.trim().split(/\s+/)[0] || "Student";
+        document.getElementById("studentHeaderName").textContent = fullName;
+        document.getElementById("studentFirstName").textContent = firstName;
+        document.getElementById("studentAvatar").textContent = firstName.charAt(0).toUpperCase();
+        document.getElementById("profileStudentId").value = student.studentId;
+        document.getElementById("profileGradeLevel").value = student.gradeLevel || "";
+        document.getElementById("profileName").value = fullName;
+        document.getElementById("profileEmail").value = student.email || "";
+        document.getElementById("guardianName").value = student.guardianName || "";
+        document.getElementById("guardianContact").value = student.guardianContact || "";
+        const gradeSection = student.gradeLevel
+          ? (student.section ? `${student.gradeLevel} - ${student.section}` : student.gradeLevel)
+          : "Not assigned";
+        document.getElementById("studentGradeSection").textContent = gradeSection;
+        document.getElementById("enrollmentGradeSection").textContent = gradeSection;
+
+        loginMessage.textContent = "";
+        loginPage.hidden = true;
+        studentApp.hidden = false;
+        showStudentPage("overview");
+      } catch (error) {
+        console.error("Unable to verify student login:", error);
+        loginMessage.textContent = "Could not verify the account. Open both pages from the same local web server.";
+      }
+    });
+
+    document.getElementById("passwordToggle").addEventListener("click", (event) => {
+      const passwordInput = document.getElementById("studentPassword");
+      const show = passwordInput.type === "password";
+      passwordInput.type = show ? "text" : "password";
+      event.currentTarget.textContent = show ? "Hide" : "Show";
+      event.currentTarget.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+
+    function showStudentPage(pageName) {
+      const selectedButton = document.querySelector('.student-nav button[data-page="' + pageName + '"]');
+      const selectedView = document.querySelector('.student-view[data-view="' + pageName + '"]');
+      if (!selectedButton || !selectedView) return;
+
+      studentViews.forEach((view) => {
+        view.hidden = view !== selectedView;
+      });
+      studentNav.forEach((button) => {
+        if (button === selectedButton) {
+          button.setAttribute("aria-current", "page");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      });
+      document.getElementById("studentPageTitle").textContent = selectedButton.textContent.trim();
+      studentApp.classList.remove("sidebar-open");
+      document.getElementById("studentMenuToggle").setAttribute("aria-expanded", "false");
+    }
+
+    studentNav.forEach((button) => {
+      button.addEventListener("click", () => showStudentPage(button.dataset.page));
+    });
+
+    document.getElementById("studentMenuToggle").addEventListener("click", (event) => {
+      const isOpen = studentApp.classList.toggle("sidebar-open");
+      event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.getElementById("studentLogout").addEventListener("click", () => {
+      studentApp.hidden = true;
+      loginPage.hidden = false;
+      loginForm.reset();
+      loginMessage.textContent = "";
+      studentApp.classList.remove("sidebar-open");
+    });
+
+    document.getElementById("absenceForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const row = document.createElement("tr");
+      const dateCell = document.createElement("td");
+      const reasonCell = document.createElement("td");
+      const statusCell = document.createElement("td");
+      const status = document.createElement("span");
+      const absenceDate = document.getElementById("absenceDate").value;
+
+      dateCell.textContent = new Date(absenceDate + "T00:00:00").toLocaleDateString();
+      reasonCell.textContent = document.getElementById("absenceReason").value.trim();
+      status.className = "student-status pending";
+      status.textContent = "Pending Review";
+      statusCell.append(status);
+      row.append(dateCell, reasonCell, statusCell);
+      document.getElementById("absenceRows").prepend(row);
+      document.getElementById("absenceMessage").textContent =
+        "Letter added to this demo session; it has not been sent to the school.";
+      event.currentTarget.reset();
+    });
+
+    document.getElementById("profileForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const fullName = document.getElementById("profileName").value.trim();
+      const firstName = fullName.split(/\s+/)[0] || "Student";
+      document.getElementById("studentHeaderName").textContent = fullName;
+      document.getElementById("studentFirstName").textContent = firstName;
+      document.getElementById("studentAvatar").textContent = firstName.charAt(0).toUpperCase();
+      document.getElementById("profileMessage").textContent =
+        "Profile updated for this demo session only.";
+    });
+  </script>
 </body>
 </html>
